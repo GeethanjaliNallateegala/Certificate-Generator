@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #e3ebbeff;
+        }
+        .container {
+            background: peach;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 900px;
+            height: 800px;
+        }
+        input {
+            padding: 10px;
+            margin: 10px 0;
+            width: 100%;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #3c2a51ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Certificate Generator</h2>
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Enter Student Name" required>
+        <label for="college">College Name:</label>
+        <input type="text" id="college" placeholder="Enter College Name" required>
+        <button onclick="generateCertificate()">Generate Certificate</button>
+    </div>
+
+    <script>
+        function generateCertificate() {
+            const name = document.getElementById('name').value;
+            const college = document.getElementById('college').value;
+
+            if (!name || !college) {
+                alert("Please enter both Name and College");
+                return;
+            }
+
+            // Open PDF in a new tab
+            fetch('/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, college })
+            })
+            .then(response => response.blob())
+            .then(blob => {
+                const url = window.URL.createObjectURL(blob);
+                window.open(url, '_blank');
+            })
+            .catch(err => alert("Error generating certificate: " + err));
+        }
+    </script>
+</body>
+</html>
